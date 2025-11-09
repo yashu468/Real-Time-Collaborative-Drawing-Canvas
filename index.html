@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collaborative Drawing Canvas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="header-left">
+          <h1>Collaborative Canvas</h1>
+          <p class="tagline">Draw together in real-time</p>
+        </div>
+        <div class="user-info">
+          <div class="status-indicator">
+            <span class="status-dot online"></span>
+            <span id="userIdDisplay">Connecting...</span>
+          </div>
+          <span class="divider">•</span>
+          <span id="userCount">0 users</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <div class="main">
+      <!-- Toolbar -->
+      <aside class="toolbar">
+        <div class="toolbar-section">
+          <h3>Tools</h3>
+          <div class="tool-group">
+            <button id="brushTool" class="tool-btn active" title="Brush (B)">
+              <span class="icon">🖌️</span>
+              <span>Brush</span>
+            </button>
+            <button id="eraserTool" class="tool-btn" title="Eraser (E)">
+              <span class="icon">🧹</span>
+              <span>Eraser</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Color Picker -->
+        <div class="toolbar-section">
+          <h3>Color</h3>
+          <div class="color-palette">
+            <input type="color" id="colorPicker" value="#000000" class="color-input" />
+          </div>
+          <div id="colorDisplay" class="color-display"></div>
+        </div>
+
+        <!-- Stroke Width -->
+        <div class="toolbar-section">
+          <h3>Stroke Width</h3>
+          <input type="range" id="strokeWidth" min="1" max="50" value="3" class="slider" />
+          <span id="strokeValue">3px</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="toolbar-section">
+          <h3>Actions</h3>
+          <div class="tool-group">
+            <button id="undoBtn" class="action-btn" title="Undo (Ctrl+Z)">↶ Undo</button>
+            <button id="redoBtn" class="action-btn" disabled title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
+            <button id="clearBtn" class="action-btn danger" title="Clear Canvas">🗑️ Clear</button>
+          </div>
+        </div>
+
+        <!-- Users Online -->
+        <div class="toolbar-section">
+          <h3>Online Users</h3>
+          <div id="usersList" class="users-list"></div>
+        </div>
+
+        <!-- Shortcuts -->
+        <div class="toolbar-section shortcuts">
+          <h3>Shortcuts</h3>
+          <ul>
+            <li>
+              <kbd>Ctrl+Z</kbd>
+              <span>Undo</span>
+            </li>
+            <li>
+              <kbd>Ctrl+Shift+Z</kbd>
+              <span>Redo</span>
+            </li>
+            <li>
+              <kbd>Ctrl+Y</kbd>
+              <span>Redo</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Canvas -->
+      <div class="canvas-container">
+        <canvas id="drawingCanvas"></canvas>
+        <div id="cursorsOverlay" class="cursors-overlay"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
